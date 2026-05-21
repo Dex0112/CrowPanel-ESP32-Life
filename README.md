@@ -9,5 +9,5 @@ John Conways game of Life is my choice of hello world project on a CrowPanel ESP
     - Simulation Speed Controlls (maybe)
 
 ## Completed
-- (coming soon!!)
+- John Conway's Life Implmentation and rendering
 
