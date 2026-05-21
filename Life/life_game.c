@@ -10,7 +10,9 @@ void wrap_point(int* x, int* y, int w, int h) {
     *y = (*y % h + h) % h;
 }
 
-void randomize_board(Board* b) {
+void randomize_board(Board* b, int seed) {
+    srand(seed);
+
     for (int y = 0; y < b->height; y++) {
         for (int x = 0; x < b->width; x++) {
             b->grid[y][x] = rand() % 2;

@@ -30,11 +30,14 @@ void setup() {
   tft.setTextSize(4);
   tft.setTextColor(TFT_GREEN);
 
+  randomize_board(&b, random());
   b = make_board(w, h);
-  char *glider_str = "1a/2a/aaa";
-  load_board_str(&b, glider_str);
 
-  //randomize_board(&b);
+  randomSeed(micros());
+  // char *glider_str = "1a/2a/aaa";
+  // load_board_str(&b, glider_str);
+  
+  randomize_board(&b, random());
 }
 
 void splash() {
