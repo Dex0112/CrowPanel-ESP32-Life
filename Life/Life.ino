@@ -35,10 +35,6 @@ void setup() {
   load_board_str(&b, glider_str);
 
   //randomize_board(&b);
-
-// void load_board_str(Board *b, char *str);
-// void randomize_board(Board *b);
-
 }
 
 void splash() {
@@ -59,23 +55,6 @@ void splash() {
 }
 
 void display_board(Board b) {
-  // for(int x = 0; x < b.width; x++) {
-  //   for(int y = 0; y < b.height; y++) {
-  //     if((x+y)%2 == 0) {
-  //       int _x = x * CELL_SIZE;
-  //       int _y = y * CELL_SIZE;
-  //       int s = CELL_SIZE;
-  //       tft.fillRect(_x, _y, s, s, TFT_WHITE);
-  //     }
-  //   }
-  // }
-
-  // return;
-  //tft.fillRect(100, 100, 20, 20, TFT_WHITE);
-  //return;
- 
-  // EX: tft.fillRect(CELLXY * x, CELLXY * y, CELLXY, CELLXY, color);
-
   uint16_t alive_color = TFT_GREEN;
   uint16_t dead_color = TFT_BLACK;
   
@@ -102,12 +81,7 @@ void loop() {
   tft.fillScreen(TFT_BLACK);
   display_board(b);
 
-  // tft.setCursor(100, 100);
-  // tft.println(w);
-  // tft.setCursor(100, 200);
-  // tft.println(h);
-
   simulation_step(&b);
 
-  delay(1000);
+  delay(250);
 }
