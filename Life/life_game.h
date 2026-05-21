@@ -1,6 +1,13 @@
+#include <stdbool.h>
+
 typedef struct {
-    unsigned int width;
-    unsigned int height;
+    int width;
+    int height;
+
+    bool **grid;
 } Board;
 
-Board make_board(unsigned int width, unsigned int height);
+Board make_board(int width, int height);
+void simulation_step(Board* b);
+void load_board_str(Board *b, char *str);
+void randomize_board(Board *b);
