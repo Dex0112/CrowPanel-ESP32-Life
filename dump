@@ -1,8 +1,0 @@
-My Board: esp32:esp32:esp32da
-arduino-cli compile --fqbn esp32:esp32:esp32da Life
-arduino-cli upload -p /dev/ttyUSB0 --fqbn esp32:esp32:esp32da Life
-
-Idk if this will be required for deteching input but how I could struture it as
-int framerate, sample_rate
-framerate is target fps and sample_rate being the amount of times per frame we check for input. 
-Ex sample rate being 4 means it would delay framerate / 4 convert to ms then check for input that many ms between
