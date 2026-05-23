@@ -8,6 +8,12 @@ John Conways game of Life is my choice of hello world project on a CrowPanel ESP
     - Pause/Play
     - Simulation Speed Controlls (maybe)
 
+## In progress
+- User Input
+
 ## Completed
 - John Conway's Life Implmentation and rendering
 
+# Post Motem
+This project is being considered finished. I have successfully learned the basics of programming, compiling, and building 
+projects to extern hardware. On the programming end I learned the necessary devtools and the arduino programming language.
