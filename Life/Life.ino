@@ -18,7 +18,11 @@ int h = SCREEN_H / CELL_SIZE;
 
 Board b;
 
+uint16_t calData[5] = { 189, 3416, 359, 3439, 1 };
+
 void setup() {
+  Serial.begin(115200);
+
   pinMode(27, OUTPUT);
   digitalWrite(27, HIGH); // backlight ON
 
@@ -26,6 +30,8 @@ void setup() {
   tft.setRotation(1);
   tft.fillScreen(TFT_BLACK);
   splash();
+
+  tft.setTouch( calData );
 
   tft.setTextSize(4);
   tft.setTextColor(TFT_GREEN);
@@ -85,6 +91,22 @@ void loop() {
   display_board(b);
 
   simulation_step(&b);
+
+  if(b.steps % 50 == 0) {
+    randomize_board(&b, random());
+    tft.fillScreen(TFT_WHITE);
+  }
+
+  uint16_t x = 0, y = 0;
+
+  if(tft.getTouch(&x, &y)) {
+    int s = CELL_SIZE;
+    int ss = CELL_SIZE / 2;
+    tft.fillRect(x - ss, y - ss, s, s, TFT_RED); 
+    Serial.print(x);
+    Serial.print(", ");
+    Serial.println(y);
+  }
 
   delay(250);
 }

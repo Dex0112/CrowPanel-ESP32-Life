@@ -45,6 +45,7 @@ Board make_board(int width, int height) {
     Board b = {
         .height = height,
         .width = width,
+        .steps = 0,
     };
 
     b.grid = malloc(sizeof(bool*) * height);
@@ -112,4 +113,5 @@ void simulation_step(Board* b) {
     clean_board(b);
 
     b->grid = new_grid;
+    b->steps++;
 }

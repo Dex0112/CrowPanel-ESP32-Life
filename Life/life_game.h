@@ -4,6 +4,8 @@ typedef struct {
     int width;
     int height;
 
+    int steps;
+
     bool **grid;
 } Board;
 
